@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary Nishu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff416c,#ff4b2b,#ff6a88,#ff99ac);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:90%;
+max-width:900px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:30px;
+padding:30px;
+text-align:center;
+color:white;
+transform-style:preserve-3d;
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:4rem;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:1.2rem;
+margin-bottom:20px;
+}
+
+.countdown{
+font-size:2rem;
+font-weight:700;
+margin:20px 0;
+}
+
+.slideshow{
+width:100%;
+height:350px;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:1s;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:1rem;
+font-weight:bold;
+background:white;
+color:#ff416c;
+margin-left:5px;
+margin-right:5px;
+}
+
+.letter{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:90%;
+max-width:600px;
+background:white;
+color:#333;
+padding:30px;
+border-radius:20px;
+transition:.5s;
+z-index:1000;
+box-shadow:0 0 40px rgba(0,0,0,.4);
+}
+
+.letter.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.letter h2{
+color:#ff416c;
+margin-bottom:15px;
+}
+
+.close{
+margin-top:20px;
+background:#ff416c;
+color:white;
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:float linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+100%{
+transform:translateY(-120px);
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Nishu ❤️</h1>
+
+<p class="subtitle">
+Happy Anniversary My Love 🌹
+</p>
+
+<div class="countdown" id="timer"></div>
+
+<div class="slideshow">
+<img id="slide"
+src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2">
+</div>
+
+<button class="btn" onclick="openLetter()">
+💌 Read My Letter
+</button>
+
+<button class="btn" onclick="toggleMusic()">
+🎵 Play Music
+</button>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h2>My Dear Nishu ❤️</h2>
+
+<p>
+Happy Anniversary, my love.
+
+Thank you for every smile, every memory,
+and every beautiful moment we have shared.
+
+You make my world brighter, my days happier,
+and my future more beautiful.
+
+No matter where life takes us,
+you will always have a special place in my heart.
+
+I love you today, tomorrow,
+and forever.
+
+❤️ Yours Always ❤️
+</p>
+
+<button class="btn close" onclick="closeLetter()">
+Close
+</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="Kaise Hua - Kabir Singh Edits ✨♥️(MP3_160K) (2).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Countdown
+
+const targetDate = new Date("July 17, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const mins = Math.floor((distance%(1000*60*60))/(1000*60));
+const secs = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+`${days} Days ${hours} Hrs ${mins} Min ${secs} Sec`;
+},1000);
+
+
+// Slideshow
+
+const images=[
+"home_wallpaper.png",
+"IMG-20260209-WA0190.jpg",
+"IMG_20251223_201939.jpg"
+];
+
+let index=0;
+
+setInterval(()=>{
+index=(index+1)%images.length;
+document.getElementById("slide").src=images[index];
+},3000);
+
+
+// Letter
+
+function openLetter(){
+document.getElementById("letter").classList.add("show");
+}
+
+function closeLetter(){
+document.getElementById("letter").classList.remove("show");
+}
+
+
+// Music
+
+function toggleMusic(){
+let music=document.getElementById("music");
+
+if(music.paused){
+music.play();
+}
+else{
+music.pause();
+}
+}
+
+
+// Floating Hearts
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
+</html>
